@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "saju-wiki": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["wiki/mcp/server.mjs"]
+    }
+  }
+}

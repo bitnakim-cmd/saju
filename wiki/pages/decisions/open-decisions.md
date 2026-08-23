@@ -16,8 +16,9 @@ updated: 2026-08-23
 
 | 주제 | 질문 | domain | 근거 분석 |
 |---|---|---|---|
-| 계산 엔진 | 사주 계산을 자체 구현할 것인가, AGPL(`@orrery/core`) 를 수용할 것인가? | saju-engine | [[pages/analysis/anl-0001-sky-told-me-architecture]] |
-| 해석 레이어 | 종합 해석(교차 해석) 기능을 착수할 것인가? 한다면 하이브리드 구도인가? | saju-engine | [[pages/analysis/anl-0002-fortune-interpretation-site-feasibility]] |
+
+<!-- 2026-08-23 승격: 계산 엔진 → [[pages/decisions/dec-0001-saju-engine-lunar-javascript]],
+     해석 레이어 → [[pages/decisions/dec-0002-interpretation-rule-table]] -->
 
 <!--
 형식 예시 (연구가 시작되면 채운다):

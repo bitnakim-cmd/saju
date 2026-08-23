@@ -12,7 +12,7 @@ last_verified: 2026-08-23
 review_interval: 180d
 subjects: [sky.told.me (rath/orrery)]
 sources: ["[[sources/frameworks/sky-told-me-orrery]]"]
-informed_decisions: ["[[pages/decisions/open-decisions]]"]
+informed_decisions: ["[[pages/decisions/dec-0001-saju-engine-lunar-javascript]]"]
 ---
 
 ## 요약
@@ -52,4 +52,4 @@ sky.told.me 가 어떻게 만들어졌고 API 를 어디서 끌어오는지 조�
 
 ## 이끈 결정
 
-→ [[pages/decisions/open-decisions]] (사주 계산 엔진 자체 구현 vs AGPL 수용 — 미결)
+→ [[pages/decisions/dec-0001-saju-engine-lunar-javascript]] (lunar-javascript 채택, AGPL 기각 — 2026-08-23 확정)

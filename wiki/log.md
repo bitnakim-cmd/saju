@@ -2,6 +2,14 @@
 
 ## 2026-08-23
 
+- DEC: MVP 착수 결정 3건 확정 + 백로그 2건 승격
+  - [[pages/decisions/dec-0001-saju-engine-lunar-javascript]] — 계산 엔진 lunar-javascript(MIT) 채택, AGPL 기각
+  - [[pages/decisions/dec-0002-interpretation-rule-table]] — 풀이는 일간 10유형 규칙 테이블, LLM은 추후 opt-in
+  - [[pages/decisions/dec-0003-friend-graph-backend-supabase]] — 관계도 저장소 Supabase, server action+service role 전용
+  - SOURCE: [[sources/frameworks/lunar-javascript]], [[sources/frameworks/supabase-baas]] 캡처
+  - 구현: `apps/web` Next.js 앱 초기 구현 (입력→결과→초대→관계도 플로우, 만세력 대조 테스트 13건)
+
+
 - SETUP: saju 지식 위키 스캐폴드 생성 (project-decision-wiki 스킬)
   - 목적: saju(사주 기반 풀스택 웹 서비스)의 '왜/근거/분석' 레이어. 결정은 ID(DEC-####)로 인용하라.
   - 스키마: `CLAUDE.md` (2-레이어, 결정 불변 규칙, domain enum 프로젝트 맞춤)

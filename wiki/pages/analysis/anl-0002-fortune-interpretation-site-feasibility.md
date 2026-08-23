@@ -12,7 +12,7 @@ last_verified: 2026-08-23
 review_interval: 90d
 subjects: [사주, 자미두수, natal chart 교차 해석]
 sources: ["[[sources/frameworks/sky-told-me-orrery]]"]
-informed_decisions: ["[[pages/decisions/open-decisions]]"]
+informed_decisions: ["[[pages/decisions/dec-0001-saju-engine-lunar-javascript]]", "[[pages/decisions/dec-0002-interpretation-rule-table]]", "[[pages/decisions/dec-0003-friend-graph-backend-supabase]]"]
 ---
 
 ## 요약
@@ -42,7 +42,6 @@ sky.told.me 류의 계산 결과 위에 성향·운세를 종합 해석해 주�
 
 ## 추천
 
-하이브리드(선택지 1)가 타당하다 — 단, **착수 여부는 별개의 결정**이며 아직 미결.
-→ [[pages/decisions/open-decisions]]
+하이브리드(선택지 1)가 타당하다. → 착수 확정: 규칙 테이블부터 시작하기로 [[pages/decisions/dec-0002-interpretation-rule-table]], 엔진은 [[pages/decisions/dec-0001-saju-engine-lunar-javascript]], 저장소는 [[pages/decisions/dec-0003-friend-graph-backend-supabase]] 참고.
 
 미해결 분석 각도: (a) 세 체계가 상충할 때 얼버무리지 않게 하는 프롬프트 구조, (b) 기존 국내 사주 서비스 대비 경쟁 지형, (c) AGPL 회피 실무 검토.

@@ -54,3 +54,4 @@ status: active
 
 - [[pages/analysis/anl-0001-sky-told-me-architecture]]
 - [[pages/analysis/anl-0002-fortune-interpretation-site-feasibility]]
+- [[pages/decisions/dec-0001-saju-engine-lunar-javascript]]

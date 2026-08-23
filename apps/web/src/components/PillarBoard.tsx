@@ -95,10 +95,10 @@ function PillarColumn({
 export function PillarBoard({ saju }: { saju: SajuResult }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, width: "100%" }}>
-      <PillarColumn label="년주" pillar={saju.pillars.year} />
-      <PillarColumn label="월주" pillar={saju.pillars.month} />
-      <PillarColumn label="일주" pillar={saju.pillars.day} highlight />
       <PillarColumn label="시주" pillar={saju.pillars.hour} />
+      <PillarColumn label="일주" pillar={saju.pillars.day} highlight />
+      <PillarColumn label="월주" pillar={saju.pillars.month} />
+      <PillarColumn label="년주" pillar={saju.pillars.year} />
     </div>
   );
 }

@@ -1,19 +1,31 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { submitProfile, type FormState } from "@/app/actions";
 
-const YEARS = Array.from({ length: 2026 - 1930 + 1 }, (_, i) => 2026 - i);
+const CURRENT_YEAR = 2026;
+const MAX_BIRTH_YEAR = CURRENT_YEAR - 14; // 만 14세 미만은 목록에서 제외
+const MIN_BIRTH_YEAR = 1930;
+const YEARS = Array.from(
+  { length: MAX_BIRTH_YEAR - MIN_BIRTH_YEAR + 1 },
+  (_, i) => MAX_BIRTH_YEAR - i,
+);
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
-const MINUTES = [0, 10, 20, 30, 40, 50];
+const MINUTES = Array.from({ length: 60 }, (_, i) => i);
 
 const CONSENTS = [
-  ["consentUse", "입력한 정보를 캐릭터 생성에 이용하는 것에 동의합니다"],
-  ["consentPrivacy", "개인정보 처리방침에 동의합니다"],
-  ["consentTerms", "이용약관에 동의합니다"],
-  ["consentAge", "만 14세 이상입니다"],
+  { key: "consentUse", label: "입력한 정보를 캐릭터 생성에 이용하는 것에 동의합니다" },
+  {
+    key: "consentPrivacy",
+    linkText: "개인정보 처리방침",
+    href: "/privacy",
+    suffix: "에 동의합니다",
+  },
+  { key: "consentTerms", linkText: "이용약관", href: "/terms", suffix: "에 동의합니다" },
+  { key: "consentAge", label: "만 14세 이상입니다" },
 ] as const;
 
 function Check({ checked }: { checked: boolean }) {
@@ -51,19 +63,23 @@ export function ProfileForm({
   const [timeUnknown, setTimeUnknown] = useState(initial ? initial.hour === null : false);
   const [gender, setGender] = useState<"F" | "M" | "">(initial?.gender ?? "");
   const [consents, setConsents] = useState<Record<string, boolean>>({});
-  const allChecked = CONSENTS.every(([key]) => consents[key]);
+  const allChecked = CONSENTS.every((c) => consents[c.key]);
 
   function toggleAll() {
     const next = !allChecked;
-    setConsents(Object.fromEntries(CONSENTS.map(([key]) => [key, next])));
+    setConsents(Object.fromEntries(CONSENTS.map((c) => [c.key, next])));
+  }
+
+  function toggleConsent(key: string) {
+    setConsents((c) => ({ ...c, [key]: !c[key] }));
   }
 
   return (
     <form action={formAction} className="form">
       {inviterId ? <input type="hidden" name="inviterId" value={inviterId} /> : null}
       <input type="hidden" name="gender" value={gender} />
-      {CONSENTS.map(([key]) =>
-        consents[key] ? <input key={key} type="hidden" name={key} value="on" /> : null,
+      {CONSENTS.map((c) =>
+        consents[c.key] ? <input key={c.key} type="hidden" name={c.key} value="on" /> : null,
       )}
       {timeUnknown ? <input type="hidden" name="timeUnknown" value="on" /> : null}
 
@@ -156,7 +172,7 @@ export function ProfileForm({
           >
             {MINUTES.map((m) => (
               <option key={m} value={m}>
-                {m}분
+                {String(m).padStart(2, "0")}분
               </option>
             ))}
           </select>
@@ -191,21 +207,33 @@ export function ProfileForm({
           <Check checked={allChecked} />
           전체 동의합니다
         </button>
-        {CONSENTS.map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
+        {CONSENTS.map((c) => (
+          <div
+            key={c.key}
+            role="button"
+            tabIndex={0}
             className="consent-row"
-            style={{ appearance: "none", background: "none", border: "none", padding: 0, width: "100%", textAlign: "left", cursor: "pointer" }}
-            onClick={() => setConsents((c) => ({ ...c, [key]: !c[key] }))}
-            aria-pressed={consents[key] ?? false}
+            onClick={() => toggleConsent(c.key)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") toggleConsent(c.key);
+            }}
+            aria-pressed={consents[c.key] ?? false}
           >
-            <Check checked={consents[key] ?? false} />
+            <Check checked={consents[c.key] ?? false} />
             <span className="consent-label">
               <span className="consent-required">필수</span>
-              {label}
+              {"href" in c ? (
+                <>
+                  <Link href={c.href} className="consent-link-text" onClick={(e) => e.stopPropagation()}>
+                    {c.linkText}
+                  </Link>
+                  {c.suffix}
+                </>
+              ) : (
+                c.label
+              )}
             </span>
-          </button>
+          </div>
         ))}
       </div>
 

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { TabBar } from "@/components/TabBar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function RootLayout({
               재미로 보는 사주 풀이입니다 · 입력한 정보는 결과와 관계도 표시에만 쓰여요
             </p>
           </div>
+          <TabBar />
         </div>
       </body>
     </html>
